@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Civic Compass | Government · Culture · Globalization</title>
+    <!-- Google Fonts & simple reset for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #fefcf5;   /* warm off-white */
+            color: #1e2a2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header & navigation */
+        .site-header {
+            background: #ffffffdd;
+            backdrop-filter: blur(12px);
+            background: linear-gradient(135deg, #ffffff 0%, #faf7f0 100%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e9e0ce;
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(130deg, #2c5f2d, #7e4a2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            color: #5f6c5f;
+            letter-spacing: 0.3px;
+            margin-top: 4px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 1.8rem;
+            color: #2d3e2b;
+            transition: 0.2s;
+            font-size: 1rem;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #bc9a6c;
+            color: #4a5b23;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(112deg, #f3efe3 0%, #e9e0d0 100%);
+            margin: 1.5rem 0 2rem 0;
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+        }
+        .hero h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #2d3e2b;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 720px;
+            margin: 0 auto;
+            color: #3c4e3a;
+        }
+
+        /* section styling */
+        .section {
+            margin: 4rem 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: #bc9a6c;
+            border-radius: 4px;
+        }
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .card {
+            background: white;
+            flex: 1 1 280px;
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            border: 1px solid #f0e7d8;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+            border-color: #dac29c;
+        }
+        .card-icon {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #2c5f2d;
+        }
+        .card p {
+            color: #3e4a3a;
+            margin-bottom: 1rem;
+        }
+        .read-more {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: #7e4a2e;
+            text-decoration: none;
+            border-bottom: 1px dashed #bc9a6c;
+        }
+        .read-more:hover {
+            color: #2c5f2d;
+        }
+
+        /* deep dive columns */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .col {
+            flex: 1;
+            background: #fefaf2;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #ede3d2;
+        }
+        .col h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .col ul, .col p {
+            margin-top: 0.75rem;
+            margin-left: 1.2rem;
+            color: #2a3b2a;
+        }
+        .col li {
+            margin: 0.5rem 0;
+        }
+
+        /* fun facts / quote */
+        .insight-block {
+            background: #e7e1d2;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 3rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .insight-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            max-width: 70%;
+            color: #2a412a;
+            border-left: 4px solid #bc9a6c;
+            padding-left: 1.5rem;
+        }
+        .insight-tag {
+            background: #2c5f2d;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #2e3b2c;
+            color: #e2e0d0;
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-radius: 2rem 2rem 0 0;
+        }
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        .footer-flex p {
+            font-size: 0.9rem;
+        }
+        .footer-links span {
+            margin: 0 0.8rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 1.2rem;
+            }
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+            .nav-links a {
+                margin-left: 0.8rem;
+                font-size: 0.9rem;
+            }
+            .insight-text {
+                max-width: 100%;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+        button, .fake-btn {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>🗳️ Civic Compass</h1>
+            <p>Government · Culture · Globalization</p>
+        </div>
+        <div class="nav-links">
+            <a href="#government">Government</a>
+            <a href="#culture">Culture</a>
+            <a href="#globalization">Globalization</a>
+            <a href="#insights">Civic Lens</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- Hero intro -->
+        <div class="hero">
+            <h2>Understanding our shared world</h2>
+            <p>How do laws, traditions, and global ties shape your daily life? Explore the foundations of active citizenship — from local democracy to cultural heritage and worldwide connections.</p>
+        </div>
+
+        <!-- three core topics cards (Government, Culture, Globalization) -->
+        <div class="section" id="government">
+            <span class="section-title">🏛️ Government & civic power</span>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">⚖️</div>
+                    <h3>Democracy & Law</h3>
+                    <p>Governments create the framework for justice, public goods, and representation. Learn how constitutions, voting, and branches of power keep societies balanced.</p>
+                    <a href="#" class="read-more" onclick="return false;">Key ideas →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🗳️</div>
+                    <h3>Participation</h3>
+                    <p>From local councils to national elections, active citizenship fuels accountability. Discover the power of civic engagement, petitions, and civil society.</p>
+                    <a href="#" class="read-more" onclick="return false;">Learn more →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📜</div>
+                    <h3>Rights & Duties</h3>
+                    <p>Every government defines rights (speech, assembly) alongside duties (taxes, jury duty). Understanding this balance is the heart of civics education.</p>
+                    <a href="#" class="read-more" onclick="return false;">Explore →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="culture">
+            <span class="section-title">🎭 Culture & identity</span>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🌍</div>
+                    <h3>Heritage & Traditions</h3>
+                    <p>Language, art, rituals, and shared memories create cultural landscapes. Explore how heritage shapes community values and intergenerational wisdom.</p>
+                    <a href="#" class="read-more" onclick="return false;">Discover →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Cultural Diversity</h3>
+                    <p>Multicultural societies thrive on exchange and mutual respect. Learn how inclusion, intercultural dialogue, and cultural policy strengthen social fabric.</p>
+                    <a href="#" class="read-more" onclick="return false;">Perspectives →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Expression & Media</h3>
+                    <p>From folk art to digital storytelling, culture evolves. Understanding cultural dynamics helps citizens navigate identity in a fast-changing world.</p>
+                    <a href="#" class="read-more" onclick="return false;">Read more →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="globalization">
+            <span class="section-title">🌐 Globalization & interdependence</span>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">📡</div>
+                    <h3>Global Networks</h3>
+                    <p>Trade, communication, and migration link nations. Globalization reshapes economies, environments, and policies — from supply chains to climate accords.</p>
+                    <a href="#" class="read-more" onclick="return false;">Explore forces →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏛️</div>
+                    <h3>International Institutions</h3>
+                    <p>UN, WTO, ICC — global governance bodies address cross-border issues. Understand how diplomacy and international law influence sovereignty.</p>
+                    <a href="#" class="read-more" onclick="return false;">Global governance →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Local ↔ Global</h3>
+                    <p>Your local choices matter globally: fair trade, digital activism, and cultural exchange. Discover the power of ‘glocal’ citizenship.</p>
+                    <a href="#" class="read-more" onclick="return false;">Act local →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- deeper dive: interactive two-column deep dives (Government & Culture / Globalization) -->
+        <div class="two-columns" id="insights">
+            <div class="col">
+                <h3>🏛️ Foundations of Democracy</h3>
+                <p>Modern governments take many forms — democracies, republics, constitutional monarchies. Core functions include:</p>
+                <ul>
+                    <li><strong>Legislative</strong> – making laws (parliaments, congress)</li>
+                    <li><strong>Executive</strong> – enforcing laws (presidents, cabinets)</li>
+                    <li><strong>Judicial</strong> – interpreting laws (courts, judiciary)</li>
+                </ul>
+                <p>Separation of powers prevents authoritarian overreach and protects civil liberties.</p>
+            </div>
+            <div class="col">
+                <h3>🎎 Culture as Civic Glue</h3>
+                <p>Culture goes beyond festivals: it influences civic trust, volunteerism, and social norms. Shared narratives help communities cooperate. Key aspects:</p>
+                <ul>
+                    <li><strong>Cultural rights</strong> – preserving language and traditions</li>
+                    <li><strong>Public memory</strong> – monuments, museums, education</li>
+                    <li><strong>Intercultural cities</strong> – policies for inclusive belonging</li>
+                </ul>
+                <p>Active cultural participation strengthens democratic resilience.</p>
+            </div>
+        </div>
+
+        <!-- globalization extra block + interactive mini accordion (simple JS toggle) -->
+        <div class="section">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
+                <span class="section-title">🌍 Globalization in focus</span>
+                <button id="toggleGlobalBtn" style="background: #e9e0d0; border: none; padding: 0.5rem 1rem; border-radius: 60px; font-weight: 500; cursor: pointer; font-family: inherit;">📊 Show key facts</button>
+            </div>
+            <div id="globalExtraBox" class="insight-block" style="display: flex; margin-top: 1.5rem;">
+                <div class="insight-text" style="border-left-color: #7e4a2e;">
+                    🌎 <strong>Did you know?</strong> More than 80% of global trade relies on maritime shipping routes. Globalization has lifted over 1 billion people out of poverty since 1990, yet also poses challenges like cultural homogenization and climate inequality.
+                </div>
+                <div class="insight-tag">civic fact</div>
+            </div>
+            <div id="extraStats" style="display: none; background: #f7f2e6; border-radius: 1.5rem; padding: 1.5rem; margin-top: 1rem; border: 1px solid #e2d5be;">
+                <h4 style="margin-bottom: 0.8rem; color:#2c5f2d;">📈 Globalization indicators</h4>
+                <ul style="margin-left: 1.2rem;">
+                    <li>🌐 International tourist arrivals: 1.5 billion (pre-pandemic peak)</li>
+                    <li>📱 Internet users worldwide: ~5.4 billion (2024) — global connectivity</li>
+                    <li>🏭 Carbon emissions linked to global supply chains: ~25% of total CO2</li>
+                    <li>📚 UNESCO World Heritage sites: 1,199 — shared cultural legacy</li>
+                </ul>
+                <p style="margin-top: 0.8rem;">Globalization isn't just economics — it's migration, pop culture, and international law.</p>
+            </div>
+        </div>
+
+        <!-- culture & civic participation highlight -->
+        <div class="insight-block" style="background: #f2ede2;">
+            <div class="insight-text">
+                “Culture is the widening of the mind and of the spirit.” — Jawaharlal Nehru<br>
+                <span style="font-size: 0.9rem;">Civic engagement thrives when we respect cultural plurality and global cooperation.</span>
+            </div>
+            <div class="insight-tag" style="background: #7e4a2e;">📖 civic quote</div>
+        </div>
+
+        <!-- deeper reading / reference links with javascript interactions -->
+        <div class="section">
+            <span class="section-title">📚 Explore further</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: space-between; margin-top: 1.8rem;">
+                <div style="flex:1; min-width: 180px; background: #ffffff; border-radius: 1.2rem; padding: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                    <strong>🏛️ Government 101</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.4rem;">Learn about branches, federalism, and local governance models.</p>
+                    <button class="fake-btn read-more" onclick="showResourceAlert('government-res')" style="cursor: pointer;">Read intro →</button>
+                </div>
+                <div style="flex:1; min-width: 180px; background: #ffffff; border-radius: 1.2rem; padding: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                    <strong>🎭 Cultural intelligence</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.4rem;">Why cultural literacy matters for modern civic life.</p>
+                    <button class="fake-btn read-more" onclick="showResourceAlert('culture-res')" style="cursor: pointer;">Explore →</button>
+                </div>
+                <div style="flex:1; min-width: 180px; background: #ffffff; border-radius: 1.2rem; padding: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                    <strong>🌐 Global citizen toolkit</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.4rem;">Sustainable development goals, global justice, activism.</p>
+                    <button class="fake-btn read-more" onclick="showResourceAlert('global-res')" style="cursor: pointer;">Discover →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container footer-flex">
+        <p>🧭 Civic Compass — fostering informed, engaged communities</p>
+        <div class="footer-links">
+            <span>Government</span> <span>•</span>
+            <span>Culture</span> <span>•</span>
+            <span>Globalization</span>
+        </div>
+        <p>📖 Open educational resource | 2025</p>
+    </div>
+</footer>
+
+<script>
+    // Toggle extra globalization stats panel
+    const toggleBtn = document.getElementById('toggleGlobalBtn');
+    const extraStatsDiv = document.getElementById('extraStats');
+    const globalBox = document.getElementById('globalExtraBox');
+    
+    if (toggleBtn && extraStatsDiv && globalBox) {
+        toggleBtn.addEventListener('click', () => {
+            const isHidden = extraStatsDiv.style.display === 'none' || getComputedStyle(extraStatsDiv).display === 'none';
+            if (isHidden) {
+                extraStatsDiv.style.display = 'block';
+                globalBox.style.display = 'none';
+                toggleBtn.textContent = '📘 Hide detailed stats';
+            } else {
+                extraStatsDiv.style.display = 'none';
+                globalBox.style.display = 'flex';
+                toggleBtn.textContent = '📊 Show key facts';
+            }
+        });
+        // ensure initial state sync
+        if (extraStatsDiv.style.display !== 'block') {
+            extraStatsDiv.style.display = 'none';
+            globalBox.style.display = 'flex';
+        }
+    }
+
+    // resource alert function for further reading (simulate deeper info)
+    window.showResourceAlert = (topic) => {
+        let message = '';
+        if (topic === 'government-res') {
+            message = '🏛️ Further reading: Representative democracy, rule of law, public administration. Consider exploring your local government website or civics textbooks.';
+        } else if (topic === 'culture-res') {
+            message = '🎭 Cultural civics: Intercultural competence, heritage protection, and cultural policy. UNESCO’s "Culture for Development" offers great insights.';
+        } else if (topic === 'global-res') {
+            message = '🌐 Global citizenship: Learn about SDGs, transnational activism, and ethical globalization from resources like UN Global Citizenship Education.';
+        } else {
+            message = 'Explore more civic topics in libraries and verified open educational platforms.';
+        }
+        // small subtle alert with modern feel - but we can also create a temporary tooltip, but alert is straightforward.
+        alert(message);
+    };
+
+    // smooth scroll for anchor links with offset for sticky header
+    document.querySelectorAll('.nav-links a, .hero a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                const targetElem = document.querySelector(targetId);
+                if (targetElem) {
+                    e.preventDefault();
+                    const headerOffset = 80;
+                    const elementPosition = targetElem.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    // optional: intercept read-more cards (dummy interactions)
+    const readMoreBtns = document.querySelectorAll('.read-more');
+    readMoreBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            let topicHint = '';
+            const parentCard = btn.closest('.card');
+            if (parentCard) {
+                const heading = parentCard.querySelector('h3')?.innerText || '';
+                if (heading.includes('Democracy')) topicHint = 'Explore representative institutions, electoral systems, and civic rights.';
+                else if (heading.includes('Participation')) topicHint = 'Voting, volunteering, public consultation — get involved in your community.';
+                else if (heading.includes('Rights')) topicHint = 'Human rights frameworks and civic duties go hand in hand.';
+                else if (heading.includes('Heritage')) topicHint = 'Cultural heritage includes traditions, languages, and historic preservation.';
+                else if (heading.includes('Diversity')) topicHint = 'Multiculturalism enriches society, but requires active inclusion policies.';
+                else if (heading.includes('Expression')) topicHint = 'Media literacy and cultural expression are pillars of open society.';
+                else if (heading.includes('Networks')) topicHint = 'Globalization connects economies and cultures, from trade to migration.';
+                else if (heading.includes('Institutions')) topicHint = 'International organizations shape global rules on peace, trade, and justice.';
+                else if (heading.includes('Local')) topicHint = 'Think globally, act locally — sustainable change starts with communities.';
+                else topicHint = 'Discover more about civics and global issues through further resources.';
+            } else {
+                topicHint = 'Explore our civic library for deeper insights on government, culture, and globalization.';
+            }
+            alert(`📖 ${topicHint}\n\nVisit your local library or trusted civic education platforms for comprehensive materials.`);
+        });
+    });
+</script>
+</body>
+</html>
